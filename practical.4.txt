@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+
+int main(){
+
+int n,temp,i,j,a[50];
+
+printf("enter number of elements:");
+scanf("%d",&n);
+
+printf("enter elements:");
+for(i=0; i<n; i++){
+ scanf("%d", &a[i]);
+  }
+
+int parent_pid = getpid();
+
+int pid = fork();
+
+if (pid == 0)
+{
+printf("\nChild process\n");
+printf("PPID before parent termination:");
+
+sleep(5);
+
+printf("PPID after termination:");
+
+for(i=0; i<n; i++){
+   for(j=0; j<n-i-1; j++){
+      if(a[j]>a[j+1]){
+        temp = a[j];
+        a[j] = a[j+1];
+        a[j+1] = temp;
+}
+}
+}
+
+printf("sorted numbers:");
+for(i=0; i<n; i++)
+{
+printf("%d", a[i]);
+}
+
+printf("\nChild process completed\n");
+}
+else if(pid>0)
+{
+printf("\nparent process\n");
+printf("Parent PID: %d\n", parent_pid);
+printf("child pid: %d\n",pid);
+printf("parent process terminating");
+
+exit(0);
+}
+else{
+printf("Fork failed!\n");
+}
+return 0;
+}
+
+//for linux alligment
+//sed -i 's/\r$//' OS_practical2.c
+
+//to compile use:
+//gcc OS_practical4.c
+//./a.out

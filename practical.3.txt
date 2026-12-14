@@ -1,0 +1,52 @@
+
+#!/bin/bash
+
+while true
+do
+echo "1. Create Address Book"
+echo "2. View Address Book"
+echo "3. Modify Record"
+echo "4. Exit"
+
+read -p "Enter choice: " ch
+
+if [ $ch -eq 1 ]
+then
+    > addressbook.txt
+    echo "Address Book Created"
+
+elif [ $ch -eq 2 ]
+then
+    echo "ID | NAME | PHONE"
+    column -t -s '|' addressbook.txt
+
+elif [ $ch -eq 3 ]
+then
+    read -p "Enter ID to modify: " id
+
+    if grep -q "^$id|" addressbook.txt
+    then
+        read -p "Enter New Name: " name
+        read -p "Enter New Phone: " phone
+
+        sed -i "s/^$id|.*/$id|$name|$phone/" addressbook.txt
+        echo "Record Modified"
+    else
+        echo "Record Not Found"
+    fi
+
+elif [ $ch -eq 4 ]
+then
+    exit
+
+else
+    echo "Invalid Choice"
+fi
+
+done
+
+#if you get the error fix it using this command:
+#sed -i 's/\r$//' OS_practical3.sh
+
+#to execute use:
+bash OS_practical3.sh

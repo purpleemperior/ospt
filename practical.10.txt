@@ -1,0 +1,78 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, head, i, j;
+    int request[50], visited[50] = {0};
+    int min, pos, distance;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    printf("Enter request queue: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &request[i]);
+    }
+
+    printf("Enter initial head position: ");
+    scanf("%d", &head);
+
+    printf("Seek Sequence: ");
+
+    for(i = 0; i < n; i++)
+    {
+        min = 999;
+        pos = -1;
+
+        for(j = 0; j < n; j++)
+        {
+            if(visited[j] == 0)
+            {
+                distance = abs(head - request[j]);
+
+                if(distance < min)
+                {
+                    min = distance;
+                    pos = j;
+                }
+            }
+        }
+
+        printf("%d ", request[pos]);
+
+        visited[pos] = 1;
+        head = request[pos];
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
+/*
+========== SAMPLE INPUT ==========
+
+Number of requests:
+8
+
+Request queue:
+98 183 37 122 14 124 65 67
+
+Initial head position:
+53
+
+Expected Seek Sequence:
+65 67 37 14 98 122 124 183
+
+==================================
+*/
+
+//for linux alligment
+//sed -i 's/\r$//' OS_practical10.c
+
+//to compile use:
+//gcc OS_practical10.c
+//./a.out
